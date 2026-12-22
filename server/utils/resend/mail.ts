@@ -20,7 +20,7 @@ export async function sendMail(opts: {
 
   const { error } = await resend.emails.send({
     from: process.env.MAIL_FROM!,
-    to: "ngocxhoi.dev@gmail.com",
+    to: opts.to ?? "ngocxhoi.dev@gmail.com",
     subject: opts.subject,
     html: opts.html,
     text: opts.text,
