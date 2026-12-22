@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --lt-bg: #111318;
+    --lt-surface: #191d24;
+    --lt-surface-elevated: #212630;
+    --lt-border: rgba(209, 208, 197, 0.1);
+    --lt-primary: #e2b714;
+    --lt-text: #d1d0c5;
+    --lt-muted: #646669;
+    --lt-error: #ca4754;
+    --lt-success: #a3be8c;
+  }
+
+  [data-theme="carbon"] {
+    --lt-bg: #0d0e11;
+    --lt-surface: #16181d;
+    --lt-surface-elevated: #1d2027;
+    --lt-primary: #f0b90b;
+  }
+
+  [data-theme="midnight"] {
+    --lt-bg: #0f141c;
+    --lt-surface: #171e29;
+    --lt-surface-elevated: #1e2736;
+    --lt-primary: #e5c07b;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--lt-bg);
+    color: var(--lt-text);
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes caret-pulse {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.18;
+  }
+}
+
+.lt-caret-blink {
+  animation: caret-pulse 1.05s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-caret-blink {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797090831388,
+      "tag": "0000_left_violations",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797778262603,
+      "tag": "0001_sharp_bloodscream",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797782210834,
+      "tag": "0002_open_lady_mastermind",
+      "breakpoints": true
+    }
+  ]
+}
