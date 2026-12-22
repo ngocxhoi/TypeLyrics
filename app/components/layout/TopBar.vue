@@ -9,8 +9,8 @@ const NAV_ITEMS = [
 ] as { id: AppPage; label: string }[];
 
 const appStore = useAppStore();
-const { user, activeSong } = appStore;
-const { page, openModal } = storeToRefs(appStore);
+const { activeSong } = appStore;
+const { page, user, openModal } = storeToRefs(appStore);
 const { logIn, logOut, signUp } = useCustomAuth();
 
 const authBusy = ref<boolean>(false);
@@ -102,11 +102,18 @@ const handleNavClick = (target: AppPage) => {
       <div class="flex items-center gap-3 shrink-0">
         <UModal v-model:open="openModal">
           <button
+            @click="
+              async () => {
+                if (user) {
+                  await logOut();
+                } else openModal = true;
+              }
+            "
             type="button"
             :disabled="authBusy"
             class="hidden sm:inline-flex items-center gap-2 rounded-lg border border-(--lt-border) bg-(--lt-surface) px-4 py-2 text-xs font-semibold text-[#D1D0C5] transition-colors hover:border-[#E2B714]/60 hover:text-[#E2B714] disabled:opacity-50 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E2B714]"
           >
-            <template @click="logOut()" v-if="user">
+            <template v-if="user">
               <Icon
                 name="lucide:log-out"
                 class="h-3.5 w-3.5"
@@ -114,7 +121,7 @@ const handleNavClick = (target: AppPage) => {
               />
               <span>Sign Out</span>
             </template>
-            <template @click="openModal = true" v-else>
+            <template v-else>
               <Icon
                 name="lucide:log-in"
                 class="h-3.5 w-3.5"

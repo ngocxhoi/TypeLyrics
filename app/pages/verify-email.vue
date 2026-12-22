@@ -3,6 +3,7 @@ const route = useRoute();
 const status = ref<"pending" | "ok" | "error">("pending");
 const message = ref("");
 const { page } = storeToRefs(useAppStore());
+const { fetchUser } = useCustomAuth();
 
 onMounted(async () => {
   const token = String(route.query.token ?? "");
@@ -31,6 +32,7 @@ async function resend() {
     body: { email: email.value },
   });
   resendDone.value = true;
+  await fetchUser();
 }
 
 async function handleNavigate() {
