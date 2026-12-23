@@ -19,10 +19,11 @@ onMounted(async () => {
     await $fetch("/api/auth/verify-email", { method: "POST", body: { token } });
     status.value = "ok";
     page.value = "home";
-    navigateTo("home");
   } catch (err: any) {
     status.value = "error";
     message.value = err?.data?.statusMessage ?? "Xác minh thất bại.";
+  } finally {
+    await fetchUser();
   }
 });
 
@@ -43,10 +44,6 @@ async function resend() {
     await fetchUser();
     resending.value = false;
   }
-}
-
-async function handleNavigate() {
-  page.value = "home";
 }
 </script>
 
@@ -92,7 +89,7 @@ async function handleNavigate() {
           <button
             type="button"
             class="mt-8 w-full rounded-lg bg-amber-400 px-4 py-3 font-semibold text-neutral-950 transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900"
-            @click="handleNavigate"
+            @click="page = 'home'"
           >
             Quay về trang chủ
           </button>
