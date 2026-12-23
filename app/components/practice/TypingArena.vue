@@ -123,7 +123,6 @@ const handleKeyDown = (e: KeyboardEvent) => {
   }
 
   if (e.key === "Enter") {
-    console.log("Data: ", (inputRef.value as HTMLInputElement).value);
     processTextChars("\n");
   }
 };

@@ -72,9 +72,9 @@ const handleNavClick = (target: AppPage) => {
       <button
         type="button"
         @click="handleNavClick('home')"
-        class="font-display text-xl font-bold tracking-tight text-[#E2B714] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2B714] whitespace-nowrap shrink-0"
+        class="font-display select-none text-xl font-bold tracking-tight text-[#E2B714] transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E2B714] whitespace-nowrap shrink-0"
       >
-        LyricType
+        TypeLyrics
       </button>
 
       <!-- Zone 2: 4 concise single-line text nav links -->

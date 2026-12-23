@@ -37,7 +37,6 @@ export async function getCurrentUser(event: H3Event) {
 
 export async function destroySession(event: H3Event) {
   const token = getCookie(event, COOKIE);
-  console.log("TOKEN: ", token);
   if (token) await db.delete(sessions).where(eq(sessions.id, sha256(token)));
   deleteCookie(event, COOKIE, { path: "/" });
 }
